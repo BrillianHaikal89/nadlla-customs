@@ -1,0 +1,14 @@
+com\nadella\beacukai\controller\ChatbotController.class
+com\nadella\beacukai\model\User.class
+com\nadella\beacukai\controller\DashboardController.class
+com\nadella\beacukai\controller\AuthController.class
+com\nadella\beacukai\repository\UserRepository.class
+com\nadella\beacukai\BeaCukaiNadellaApplication.class
+com\nadella\beacukai\DataSeeder.class
+com\nadella\beacukai\service\CustomUserDetailsService.class
+com\nadella\beacukai\config\SecurityConfig.class
+com\nadella\beacukai\model\Logistik.class
+com\nadella\beacukai\repository\LogistikRepository.class
+com\nadella\beacukai\service\ChatbotService.class
+com\nadella\beacukai\controller\LogistikController.class
+com\nadella\beacukai\service\LogistikService.class

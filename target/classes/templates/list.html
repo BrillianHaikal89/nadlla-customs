@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Logistik - Bea Cukai Nadella</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #f8fafc;
+            color: #2d3748;
+        }
+
+        /* Header Navigation */
+        .gov-header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-bottom: 4px solid #2b6cb0;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            height: 70px;
+        }
+
+        .gov-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: #2b6cb0;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .logo-subtext {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-menu a.active {
+            background: #2b6cb0;
+        }
+
+        .nav-menu a:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout:hover {
+            background: #c53030;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            color: #1a365d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(43, 108, 176, 0.3);
+        }
+
+        /* Search Box */
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            border-left: 4px solid #2b6cb0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-form input:focus {
+            outline: none;
+            border-color: #2b6cb0;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-search:hover {
+            box-shadow: 0 5px 15px rgba(43, 108, 176, 0.3);
+        }
+
+        .btn-reset {
+            background: #718096;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #38a169;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #e53e3e;
+        }
+
+        /* Table Container */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: white;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-impor {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border: 1px solid #bee3f8;
+        }
+
+        .badge-ekspor {
+            background: #f0fff4;
+            color: #38a169;
+            border: 1px solid #c6f6d5;
+        }
+
+        .badge-hijau {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-kuning {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .badge-merah {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .badge-selesai {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-proses {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .badge-pending {
+            background: #ebf8ff;
+            color: #2b6cb0;
+        }
+
+        .badge-ditolak {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-detail {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-detail:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .btn-edit {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #dd6b20;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #e53e3e;
+            transform: translateY(-1px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .gov-footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 4px solid #2b6cb0;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-hijau {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-kuning {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .status-merah {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="gov-logo">
+                <div class="logo-icon">🛃</div>
+                <div>
+                    <div class="logo-text">Bea Cukai Nadella</div>
+                    <div class="logo-subtext">SISTEM INFORMASI LOGISTIK KEPABEANAN</div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/dashboard">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/logistik" class="active">
+                    <span>📦</span>
+                    <span>Data Logistik</span>
+                </a>
+                <a href="/chatbot">
+                    <span>💬</span>
+                    <span>Chatbot</span>
+                </a>
+            </nav>
+            
+            <div class="user-info">
+                <div class="user-badge">
+                    <span>👤</span>
+                    <span th:text="${#authentication.name}">User</span>
+                    <span class="status-badge status-hijau">Online</span>
+                </div>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <span>📦</span>
+                Data Logistik Kepabeanan
+            </h1>
+            <a href="/logistik/tambah" class="btn-add">
+                <span>➕</span>
+                <span>Tambah Data Baru</span>
+            </a>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <form th:action="@{/logistik}" method="get" class="search-form">
+                <input type="text" name="kode" th:value="${searchKode}" 
+                       placeholder="Cari berdasarkan Kode Logistik (contoh: NDL-BC-2045-2025)">
+                <button type="submit" class="btn-search">
+                    <span>🔍</span>
+                    <span>Cari</span>
+                </button>
+                <a href="/logistik" class="btn-reset">
+                    <span>↻</span>
+                    <span>Reset</span>
+                </a>
+            </form>
+        </div>
+
+        <!-- Alerts -->
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table th:if="${!logistikList.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th>Kode Logistik</th>
+                        <th>Nama Barang</th>
+                        <th>Jenis</th>
+                        <th>Negara</th>
+                        <th>Pelabuhan/Bandara</th>
+                        <th>Jalur</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${logistikList}">
+                        <td th:text="${item.kodeLogistikNadella}">NDL-BC-2045-2025</td>
+                        <td th:text="${item.namaBarang}">Laptop</td>
+                        <td>
+                            <span class="badge" 
+                                  th:classappend="${item.jenisKegiatan == 'Impor' ? 'badge-impor' : 'badge-ekspor'}"
+                                  th:text="${item.jenisKegiatan}">Impor</span>
+                        </td>
+                        <td th:text="${item.negaraAsalTujuan}">China</td>
+                        <td th:text="${item.pelabuhanBandaraNadella}">Tanjung Priok</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${item.jalurPemeriksaan == 'Hijau' ? 'badge-hijau' : (item.jalurPemeriksaan == 'Kuning' ? 'badge-kuning' : 'badge-merah')}"
+                                  th:text="${item.jalurPemeriksaan}">Hijau</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${item.statusKepabeanan == 'Selesai' ? 'badge-selesai' : (item.statusKepabeanan == 'Proses' ? 'badge-proses' : (item.statusKepabeanan == 'Pending' ? 'badge-pending' : 'badge-ditolak'))}"
+                                  th:text="${item.statusKepabeanan}">Selesai</span>
+                        </td>
+                        <td th:text="${#temporals.format(item.tanggalPendaftaran, 'dd/MM/yyyy')}">01/01/2025</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/logistik/detail/{id}(id=${item.id})}" class="btn btn-detail">
+                                    👁 Detail
+                                </a>
+                                <a th:href="@{/logistik/edit/{id}(id=${item.id})}" class="btn btn-edit">
+                                    ✏️ Edit
+                                </a>
+                                <a th:href="@{/logistik/hapus/{id}(id=${item.id})}" 
+                                   class="btn btn-delete"
+                                   onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                    🗑 Hapus
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${logistikList.isEmpty()}" class="empty-state">
+                <div class="icon">📭</div>
+                <h3>Tidak Ada Data</h3>
+                <p>Belum ada data logistik yang tersedia.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="copyright">
+                © 2024 Bea Cukai Nadella - Direktorat Jenderal Bea dan Cukai
+            </div>
+            <div class="footer-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Bantuan</a>
+                <a href="#">Kontak</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

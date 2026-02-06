@@ -1,0 +1,670 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title
+      th:text="${isEdit ? 'Edit Data Logistik - Bea Cukai Nadella' : 'Tambah Data Logistik - Bea Cukai Nadella'}"
+    >
+      Form Logistik
+    </title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", "Arial", sans-serif;
+        background: #f8fafc;
+        color: #2d3748;
+      }
+
+      /* Header Navigation */
+      .gov-header {
+        background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+        color: white;
+        padding: 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-bottom: 4px solid #2b6cb0;
+      }
+
+      .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+        height: 70px;
+      }
+
+      .gov-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        font-size: 28px;
+        background: #2b6cb0;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-text {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .logo-subtext {
+        font-size: 11px;
+        opacity: 0.8;
+        margin-top: 2px;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 5px;
+        border-radius: 10px;
+      }
+
+      .nav-menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-menu a.active {
+        background: #2b6cb0;
+      }
+
+      .nav-menu a:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .btn-logout {
+        background: #e53e3e;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-logout:hover {
+        background: #c53030;
+      }
+
+      /* Main Container */
+      .main-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-bottom: 30px;
+      }
+
+      .page-header h1 {
+        color: #1a365d;
+        font-size: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Form Container */
+      .form-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        border-left: 4px solid #2b6cb0;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2d3748;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: inherit;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #2b6cb0;
+        box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .error-message {
+        color: #e53e3e;
+        font-size: 13px;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .error-message::before {
+        content: "⚠️";
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-back {
+        background: #718096;
+        color: white;
+      }
+
+      .btn-back:hover {
+        background: #4a5568;
+        transform: translateY(-1px);
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%);
+        color: white;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(43, 108, 176, 0.3);
+      }
+
+      /* Alert */
+      .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+      }
+
+      .alert-danger {
+        background: #fed7d7;
+        color: #742a2a;
+        border-left: 4px solid #e53e3e;
+      }
+
+      /* Footer */
+      .gov-footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 4px solid #2b6cb0;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+
+      /* Required Field Indicator */
+      .required::after {
+        content: " *";
+        color: #e53e3e;
+      }
+
+      /* Form Instructions */
+      .form-instructions {
+        background: #ebf8ff;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 4px solid #4299e1;
+        font-size: 14px;
+        color: #2b6cb0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+          height: auto;
+          padding: 15px;
+          gap: 15px;
+        }
+
+        .nav-menu {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .user-info {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .form-container {
+          padding: 25px;
+        }
+
+        .form-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* Status Badge */
+      .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status-hijau {
+        background: #c6f6d5;
+        color: #22543d;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="gov-header">
+      <div class="header-container">
+        <div class="gov-logo">
+          <div class="logo-icon">🛃</div>
+          <div>
+            <div class="logo-text">Bea Cukai Nadella</div>
+            <div class="logo-subtext">SISTEM INFORMASI LOGISTIK KEPABEANAN</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="/dashboard">
+            <span>📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="/logistik">
+            <span>📦</span>
+            <span>Data Logistik</span>
+          </a>
+          <a href="/chatbot">
+            <span>💬</span>
+            <span>Chatbot</span>
+          </a>
+          
+        </nav>
+
+        <div class="user-info">
+          <div class="user-badge">
+            <span>👤</span>
+            <span th:text="${#authentication.name}">User</span>
+            <span class="status-badge status-hijau">Online</span>
+          </div>
+          <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1
+          th:text="${isEdit ? '✏️ Edit Data Logistik' : '➕ Tambah Data Logistik'}"
+        >
+          Tambah Data Logistik
+        </h1>
+      </div>
+
+      <!-- Form Container -->
+      <div class="form-container">
+        <div class="form-instructions">
+          <strong>📝 Petunjuk Pengisian:</strong> Semua field bertanda * wajib
+          diisi. Pastikan data yang dimasukkan sudah benar dan sesuai dengan
+          dokumen.
+        </div>
+
+        <form
+          th:action="${isEdit ? '/logistik/edit/' + logistik.id : '/logistik/tambah'}"
+          th:object="${logistik}"
+          method="post"
+        >
+          <div
+            th:if="${#fields.hasErrors('global')}"
+            class="alert alert-danger"
+          >
+            <span th:errors="*{global}"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="kodeLogistikNadella" class="required"
+                >Kode Logistik Nadella</label
+              >
+              <input
+                type="text"
+                id="kodeLogistikNadella"
+                th:field="*{kodeLogistikNadella}"
+                placeholder="Contoh: NDL-BC-2045-2025"
+                th:readonly="${isEdit}"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('kodeLogistikNadella')}"
+                th:errors="*{kodeLogistikNadella}"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label for="namaBarang" class="required">Nama Barang</label>
+              <input
+                type="text"
+                id="namaBarang"
+                th:field="*{namaBarang}"
+                placeholder="Contoh: Laptop & Tablet"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('namaBarang')}"
+                th:errors="*{namaBarang}"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jenisKegiatan" class="required">Jenis Kegiatan</label>
+              <select id="jenisKegiatan" th:field="*{jenisKegiatan}">
+                <option value="">Pilih Jenis</option>
+                <option value="Impor">Impor</option>
+                <option value="Ekspor">Ekspor</option>
+              </select>
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('jenisKegiatan')}"
+                th:errors="*{jenisKegiatan}"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label for="negaraAsalTujuan" class="required"
+                >Negara Asal/Tujuan</label
+              >
+              <input
+                type="text"
+                id="negaraAsalTujuan"
+                th:field="*{negaraAsalTujuan}"
+                placeholder="Contoh: China, Malaysia, dll"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('negaraAsalTujuan')}"
+                th:errors="*{negaraAsalTujuan}"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pelabuhanBandaraNadella" class="required"
+                >Pelabuhan/Bandara Nadella</label
+              >
+              <input
+                type="text"
+                id="pelabuhanBandaraNadella"
+                th:field="*{pelabuhanBandaraNadella}"
+                placeholder="Contoh: Tanjung Priok, Soekarno-Hatta"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('pelabuhanBandaraNadella')}"
+                th:errors="*{pelabuhanBandaraNadella}"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label for="jalurPemeriksaan" class="required"
+                >Jalur Pemeriksaan</label
+              >
+              <select id="jalurPemeriksaan" th:field="*{jalurPemeriksaan}">
+                <option value="">Pilih Jalur</option>
+                <option value="Hijau">Hijau</option>
+                <option value="Kuning">Kuning</option>
+                <option value="Merah">Merah</option>
+              </select>
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('jalurPemeriksaan')}"
+                th:errors="*{jalurPemeriksaan}"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="statusKepabeanan" class="required"
+                >Status Kepabeanan</label
+              >
+              <select id="statusKepabeanan" th:field="*{statusKepabeanan}">
+                <option value="">Pilih Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Proses">Proses</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('statusKepabeanan')}"
+                th:errors="*{statusKepabeanan}"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label for="tanggalPendaftaran" class="required"
+                >Tanggal Pendaftaran</label
+              >
+              <input
+                type="date"
+                id="tanggalPendaftaran"
+                th:field="*{tanggalPendaftaran}"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('tanggalPendaftaran')}"
+                th:errors="*{tanggalPendaftaran}"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nomorDokumen">Nomor Dokumen (Opsional)</label>
+              <input
+                type="text"
+                id="nomorDokumen"
+                th:field="*{nomorDokumen}"
+                placeholder="12 digit angka (hanya untuk status Selesai)"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('nomorDokumen')}"
+                th:errors="*{nomorDokumen}"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label for="emailPetugas" class="required">Email Petugas</label>
+              <input
+                type="email"
+                id="emailPetugas"
+                th:field="*{emailPetugas}"
+                placeholder="nama@nadella.beacukai.go.id"
+              />
+              <div
+                class="error-message"
+                th:if="${#fields.hasErrors('emailPetugas')}"
+                th:errors="*{emailPetugas}"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="keterangan">Keterangan (Opsional)</label>
+            <textarea
+              id="keterangan"
+              th:field="*{keterangan}"
+              rows="3"
+              placeholder="Tambahkan keterangan jika diperlukan"
+            ></textarea>
+            <div
+              class="error-message"
+              th:if="${#fields.hasErrors('keterangan')}"
+              th:errors="*{keterangan}"
+            ></div>
+          </div>
+
+          <div class="form-actions">
+            <a href="/logistik" class="btn btn-back">
+              <span>←</span>
+              <span>Kembali</span>
+            </a>
+            <button type="submit" class="btn btn-submit">
+              <span th:if="${isEdit}">💾</span>
+              <span th:unless="${isEdit}">➕</span>
+              <span th:text="${isEdit ? 'Simpan Perubahan' : 'Tambah Data'}">
+                Tambah Data
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gov-footer">
+      <div class="footer-container">
+        <div class="copyright">
+          © 2026 Bea Cukai Nadella - Direktorat Jenderal Bea dan Cukai
+        </div>
+        <div class="footer-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">Bantuan</a>
+          <a href="#">Kontak</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
