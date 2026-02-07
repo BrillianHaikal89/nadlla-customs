@@ -30,7 +30,6 @@ public class DataSeeder implements CommandLineRunner {
     public void run(String... args) throws Exception {
         System.out.println("=== DataSeeder Started ===");
 
-        // Seed Users
         if (userRepository.count() == 0) {
             User admin = new User();
             admin.setUsername("admin");
@@ -50,7 +49,6 @@ public class DataSeeder implements CommandLineRunner {
             System.out.println("✓ Users already exist in database");
         }
 
-        // Seed Logistik Data
         if (logistikRepository.count() == 0) {
             List<Logistik> logistikList = Arrays.asList(
                     createLogistik("NDL-BC-2045-2025", "Laptop & Tablet", "Impor", "China",
@@ -99,7 +97,6 @@ public class DataSeeder implements CommandLineRunner {
             logistik.setNomorDokumen(String.format("%012d", (int) (Math.random() * 1000000000000L)));
         }
 
-        // Tambahkan keterangan berdasarkan jalur
         switch (jalur) {
             case "Hijau":
                 logistik.setKeterangan("Lolos pemeriksaan cepat, dokumen lengkap");

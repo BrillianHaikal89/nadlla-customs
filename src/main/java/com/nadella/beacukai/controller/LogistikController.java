@@ -9,7 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import jakarta.validation.Valid; // UBAH INI dari javax.validation ke jakarta.validation
+import jakarta.validation.Valid; 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -60,14 +60,12 @@ public class LogistikController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        // Validasi kode unik
         if (!result.hasFieldErrors("kodeLogistikNadella")
                 && logistikService.existsByKode(logistik.getKodeLogistikNadella())) {
             result.rejectValue("kodeLogistikNadella", "error.logistik",
                     "Kode Logistik sudah terdaftar");
         }
 
-        // Validasi tanggal tidak lebih dari hari ini
         if (logistik.getTanggalPendaftaran() != null
                 && logistik.getTanggalPendaftaran().isAfter(LocalDate.now())) {
             result.rejectValue("tanggalPendaftaran", "error.logistik",
@@ -79,7 +77,6 @@ public class LogistikController {
             return "form";
         }
 
-        // Set created by
         logistik.setCreatedBy(userDetails.getUsername());
         logistik.setCreatedAt(LocalDate.now());
 
@@ -121,7 +118,6 @@ public class LogistikController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        // Validasi tanggal
         if (logistik.getTanggalPendaftaran() != null
                 && logistik.getTanggalPendaftaran().isAfter(LocalDate.now())) {
             result.rejectValue("tanggalPendaftaran", "error.logistik",

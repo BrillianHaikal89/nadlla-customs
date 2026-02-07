@@ -64,12 +64,10 @@ public class Logistik {
     private String createdBy;
     private LocalDate createdAt;
 
-    // Constructors
     public Logistik() {
         this.createdAt = LocalDate.now();
     }
 
-    // Custom validation logic
     public boolean isValidForStatus() {
         if ("Selesai".equals(statusKepabeanan)) {
             return nomorDokumen != null && nomorDokumen.matches("\\d{12}");
@@ -77,7 +75,6 @@ public class Logistik {
         return true;
     }
 
-    // Getters and Setters
     public String getId() {
         return id;
     }
@@ -190,7 +187,6 @@ public class Logistik {
         this.createdAt = createdAt;
     }
 
-    // Helper methods
     public boolean isJalurHijau() {
         return "Hijau".equals(jalurPemeriksaan);
     }

@@ -32,7 +32,6 @@ public class DashboardController {
         return "dashboard";
     }
 
-    // DashboardController.java - tambahkan method ini
     @GetMapping("/logistik/redirect")
     public String redirectToLogistik() {
     return "redirect:/logistik";

@@ -26,23 +26,19 @@ public class ChatbotService {
 
     public String getAnswer(String question) {
         try {
-            // Jika API key tidak diset, gunakan jawaban default
             if (apiKey == null || apiKey.isEmpty()) {
                 return getDefaultAnswer(question);
             }
 
-            // Persiapan headers
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
             headers.setBearerAuth(apiKey);
 
-            // Persiapan body request
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("model", model);
 
             List<Map<String, String>> messages = new ArrayList<>();
 
-            // System message untuk konteks Bea Cukai
             Map<String, String> systemMessage = new HashMap<>();
             systemMessage.put("role", "system");
             systemMessage.put("content", "Anda adalah chatbot Bea Cukai Nadella. "
@@ -55,7 +51,6 @@ public class ChatbotService {
 
             messages.add(systemMessage);
 
-            // User message
             Map<String, String> userMessage = new HashMap<>();
             userMessage.put("role", "user");
             userMessage.put("content", question);
@@ -65,12 +60,10 @@ public class ChatbotService {
             requestBody.put("temperature", 0.7);
             requestBody.put("max_tokens", 500);
 
-            // Kirim request
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
             ResponseEntity<Map> response = restTemplate.exchange(
                     apiUrl, HttpMethod.POST, entity, Map.class);
 
-            // Parse response
             if (response.getStatusCode() == HttpStatus.OK && response.getBody() != null) {
                 Map<String, Object> body = response.getBody();
                 List<Map<String, Object>> choices = (List<Map<String, Object>>) body.get("choices");

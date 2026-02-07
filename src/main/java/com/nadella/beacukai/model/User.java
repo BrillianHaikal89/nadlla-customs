@@ -29,7 +29,6 @@ public class User implements UserDetails {
         this.roles = roles;
     }
 
-    // Getters and Setters
     public String getId() {
         return id;
     }
@@ -70,7 +69,6 @@ public class User implements UserDetails {
         this.roles = roles;
     }
 
-    // UserDetails implementation
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream()
